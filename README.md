@@ -58,3 +58,7 @@ cmake -B build -DVIZPSYCHE_DIR=../vis-psyche
 cmake --build build --config Debug
 build\bin\Debug\Player.exe build\bin\Debug\DuckDuckRun.paths.json
 ```
+
+## License
+
+The code, scenes and prefabs of this repository are under the MIT License, see [LICENSE](LICENSE). The downloaded models and photos have their own licenses.
