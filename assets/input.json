@@ -1,0 +1,5 @@
+{
+  "Hop": { "type": "vector", "bindings": [ { "up": "W", "down": "S", "left": "A", "right": "D" }, { "up": "Up", "down": "Down", "left": "Left", "right": "Right" }, "LeftStick" ] },
+  "Start": { "type": "button", "bindings": [ "Space", "GamepadA" ] },
+  "Pause": { "type": "button", "bindings": [ "Escape", "GamepadStart" ] }
+}

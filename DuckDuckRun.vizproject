@@ -1,0 +1,5 @@
+{
+  "name": "DuckDuckRun",
+  "assets": "assets",
+  "startScene": "assets/scenes/level1.scene"
+}

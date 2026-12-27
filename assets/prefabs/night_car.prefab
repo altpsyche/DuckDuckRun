@@ -1,0 +1,34 @@
+{
+  "Version": 2,
+  "Materials": [],
+  "Entities": [
+    {
+      "ID": "66f00000-0000-4000-8000-000000000100",
+      "Components": {
+        "Name": { "Value": "Car" },
+        "Transform": {},
+        "SmoothMotion": {},
+        "Car": {}
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000101",
+      "Parent": "66f00000-0000-4000-8000-000000000100",
+      "Components": {
+        "Name": { "Value": "Body" },
+        "Transform": { "Position": [ 0.0, -0.04, 0.0 ], "Rotation": [ 90.0, 90.0, 0.0 ], "Scale": [ 0.0042, 0.0042, 0.0042 ] },
+        "MeshRenderer": { "Mesh": "assets/ToyCar.glb#mesh/0", "Material": "assets/ToyCar.glb#material/0" },
+        "Sway": { "Move": [ 0.0, 0.006, 0.0 ], "Turn": [ 0.0, 0.0, 0.6 ], "Speed": 17.0 }
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000102",
+      "Parent": "66f00000-0000-4000-8000-000000000100",
+      "Components": {
+        "Name": { "Value": "Headlights" },
+        "Transform": { "Position": [ 1.35, 0.3, 0.0 ] },
+        "PointLight": { "Diffuse": [ 5.0, 3.9, 2.4 ], "Constant": 1.0, "Linear": 0.0, "Quadratic": 3.0, "Range": 3.5 }
+      }
+    }
+  ]
+}

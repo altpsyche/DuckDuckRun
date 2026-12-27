@@ -1,0 +1,5 @@
+build/
+
+# Downloaded files. The README says where they come from
+assets/*.glb
+assets/polyhaven/

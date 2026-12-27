@@ -1,0 +1,43 @@
+{
+  "Version": 2,
+  "Materials": [],
+  "Entities": [
+    {
+      "ID": "66f00000-0000-4000-8000-000000000300",
+      "Components": {
+        "Name": { "Value": "Ducklings" },
+        "Transform": {}
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000301",
+      "Parent": "66f00000-0000-4000-8000-000000000300",
+      "Components": {
+        "Name": { "Value": "Duckling 1" },
+        "Transform": { "Position": [ 1.5, 0.0, 1.6 ], "Scale": [ 0.003, 0.003, 0.003 ] },
+        "MeshRenderer": { "Mesh": "assets/Duck.glb#mesh/0", "Material": "assets/Duck.glb#material/0" },
+        "Duckling": {}
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000302",
+      "Parent": "66f00000-0000-4000-8000-000000000300",
+      "Components": {
+        "Name": { "Value": "Duckling 2" },
+        "Transform": { "Position": [ 2.4, 0.0, 1.2 ], "Scale": [ 0.0026, 0.0026, 0.0026 ] },
+        "MeshRenderer": { "Mesh": "assets/Duck.glb#mesh/0", "Material": "assets/Duck.glb#material/0" },
+        "Duckling": {}
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000303",
+      "Parent": "66f00000-0000-4000-8000-000000000300",
+      "Components": {
+        "Name": { "Value": "Duckling 3" },
+        "Transform": { "Position": [ 3.1, 0.0, 1.9 ], "Scale": [ 0.0028, 0.0028, 0.0028 ] },
+        "MeshRenderer": { "Mesh": "assets/Duck.glb#mesh/0", "Material": "assets/Duck.glb#material/0" },
+        "Duckling": {}
+      }
+    }
+  ]
+}

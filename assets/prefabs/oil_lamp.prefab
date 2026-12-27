@@ -1,0 +1,50 @@
+{
+  "Version": 2,
+  "Materials": [],
+  "Entities": [
+    {
+      "ID": "66f00000-0000-4000-8000-000000000200",
+      "Components": {
+        "Name": { "Value": "Oil Lamp" },
+        "Transform": {}
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000201",
+      "Parent": "66f00000-0000-4000-8000-000000000200",
+      "Components": {
+        "Name": { "Value": "Lamp" },
+        "Transform": { "Scale": [ 6.0, 6.0, 6.0 ] },
+        "MeshRenderer": { "Mesh": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#mesh/1", "Material": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#material/1" }
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000202",
+      "Parent": "66f00000-0000-4000-8000-000000000200",
+      "Components": {
+        "Name": { "Value": "Flame" },
+        "Transform": { "Scale": [ 6.0, 6.0, 6.0 ] },
+        "MeshRenderer": { "Mesh": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#mesh/2", "Material": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#material/2" }
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000203",
+      "Parent": "66f00000-0000-4000-8000-000000000200",
+      "Components": {
+        "Name": { "Value": "Glass" },
+        "Transform": { "Scale": [ 6.0, 6.0, 6.0 ] },
+        "MeshRenderer": { "Mesh": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#mesh/0", "Material": "assets/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf#material/0" }
+      }
+    },
+    {
+      "ID": "66f00000-0000-4000-8000-000000000204",
+      "Parent": "66f00000-0000-4000-8000-000000000200",
+      "Components": {
+        "Name": { "Value": "Light" },
+        "Transform": { "Position": [ 0.0, 3.3, -0.6 ] },
+        "PointLight": { "Diffuse": [ 34.0, 14.0, 4.0 ], "Constant": 1.0, "Linear": 0.0, "Quadratic": 0.25, "Range": 30.0 },
+        "Flicker": {}
+      }
+    }
+  ]
+}
