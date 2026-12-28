@@ -4,7 +4,7 @@
 // Chapter 66f: A Tiny Complete Game — a duck has to cross the street.
 // Chapter 66g: Life — nothing in the room stands still.
 
-#include <VizEngine.h>
+#include <VizEngine/Game.h>
 #include <algorithm>
 #include <cmath>
 #include <optional>

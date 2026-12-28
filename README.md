@@ -2,7 +2,7 @@
 
 A tiny 3D game: a rubber duck crosses the floor of a living room between toy cars. It has two levels.
 
-It is built on the [VizPsyche engine](https://github.com/altpsyche/vis-psyche). Chapters 66f and 66g of [the book](https://github.com/altpsyche/vis-psyche-docs) show how to make it, step by step.
+It is built on the [VizPsyche engine](https://github.com/altpsyche/vis-psyche). Chapters 66f and 66g of [the book](https://github.com/altpsyche/vis-psyche-docs) show how to make it, step by step. Since Chapter 68, it uses an installed engine.
 
 | Key | Gamepad | Action |
 |---|---|---|
@@ -17,10 +17,27 @@ Clone both repositories into the same folder. The README of the engine lists the
 ```bash
 git clone --recursive https://github.com/altpsyche/vis-psyche.git
 git clone https://github.com/altpsyche/DuckDuckRun.git
-cd DuckDuckRun
 ```
 
-The game was last checked with engine commit `b73c12d`.
+Build the engine once, and install it into a folder beside them:
+
+```bash
+cd vis-psyche
+
+# Linux
+cmake -B build-release -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build-release --parallel
+cmake --install build-release --prefix ../VizPsycheEngine
+
+# Windows
+cmake -B build
+cmake --build build --config RelWithDebInfo --parallel
+cmake --install build --config RelWithDebInfo --prefix ../VizPsycheEngine
+
+cd ../DuckDuckRun
+```
+
+The game needs the same kind of compiler as the engine. It was last checked with engine commit `e4792df`.
 
 ## 2. Get the models and photos
 
@@ -47,17 +64,21 @@ The files from Poly Haven are CC0. The licenses of the two Khronos models are in
 
 ## 3. Build and run
 
+If you have a `build` folder from an older version of this repository, delete it first.
+
 ```bash
 # Linux
-cmake -B build -DVIZPSYCHE_DIR=../vis-psyche
+cmake -B build -DCMAKE_PREFIX_PATH=../VizPsycheEngine
 cmake --build build
-./build/bin/Player build/bin/DuckDuckRun.paths.json
+../VizPsycheEngine/bin/Player build/DuckDuckRun.paths.json
 
 # Windows
-cmake -B build -DVIZPSYCHE_DIR=../vis-psyche
+cmake -B build -DCMAKE_PREFIX_PATH=../VizPsycheEngine
 cmake --build build --config Debug
-build\bin\Debug\Player.exe build\bin\Debug\DuckDuckRun.paths.json
+..\VizPsycheEngine\bin\Player.exe build\Debug\DuckDuckRun.paths.json
 ```
+
+To open the game in the editor, start `Editor` instead of `Player`.
 
 ## License
 
