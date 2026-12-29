@@ -3,11 +3,13 @@
 // Chapter 66d: The game is a library, and the player starts it.
 // Chapter 66f: A Tiny Complete Game — a duck has to cross the street.
 // Chapter 66g: Life — nothing in the room stands still.
+// Chapter 70d: Lists and Prefab References — lanes with cars that are different each time.
 
 #include <VizEngine/Game.h>
 #include <algorithm>
 #include <cmath>
 #include <optional>
+#include <random>
 
 using namespace VizEngine;  // Nobody includes this file, so the names cannot get in the way of others
 
@@ -161,6 +163,38 @@ struct Car : public Behaviour
 	}
 };
 
+// Creates the cars of one row when the level starts. They come at random, from a list of prefabs
+struct Lane : public Behaviour
+{
+	std::vector<std::shared_ptr<const Prefab>> Cars;  // More often in the list, more often in the street
+	float Speed = 3.0f;    // Of all of them. Negative: to -x
+	float MinGap = 4.0f;   // In meters, from the middle of a car to the next one
+	float MaxGap = 8.0f;
+
+	void OnStart() override
+	{
+		if (Cars.empty()) return;
+		static std::mt19937 s_Random{ std::random_device{}() };
+		std::uniform_int_distribution<size_t> pickCar(0, Cars.size() - 1);
+		std::uniform_real_distribution<float> pickGap(MinGap, std::max(MinGap, MaxGap));
+
+		const float range = Car().Range;
+		const float first = -range + pickGap(s_Random) - MinGap;
+		// The last car is also the one before the first, because it comes back on the other side
+		for (float x = first; x <= first + 2.0f * range - MinGap; x += pickGap(s_Random))
+		{
+			const entt::entity entity = AddPrefab(GetScene(), Cars[pickCar(s_Random)]);
+			Car* car = Find<Car>(entity);
+			if (!car) continue;  // The prefab is missing, or it is no car
+			car->Speed = Speed;
+			Transform& transform = *Find<Transform>(entity);
+			transform.Position = Get<Transform>().Position + glm::vec3(x, 0.0f, 0.0f);
+			transform.Rotation.y = Speed < 0.0f ? glm::radians(180.0f) : 0.0f;
+			GetScene().GetRegistry().emplace<Transient>(entity);  // Not in a file, or the lane would create them twice
+		}
+	}
+};
+
 // Waits on the rug for the duck, and is happy when it comes
 struct Duckling : public Behaviour
 {
@@ -276,7 +310,7 @@ private:
 // The rules of the game, from top to bottom
 struct Level : public Behaviour
 {
-	std::string Next;  // The scene of the next level. Empty: this is the last one
+	SceneLink Next;  // The next level. Empty: this is the last one
 
 	void OnStart() override { Run(Play()); }
 
@@ -313,11 +347,11 @@ private:
 			co_await Seconds{ 1.2f };
 			runtime.SwitchScene(runtime.GetScenePath());
 		}
-		else if (!Next.empty())
+		else if (!Next.Path.empty())
 		{
 			m_Text = "You made it!";
 			co_await Seconds{ 1.2f };
-			runtime.SwitchScene(Next);
+			runtime.SwitchScene(Next.Path);
 		}
 		else
 		{
@@ -342,6 +376,11 @@ VP_GAME(SceneRuntime&)
 	ComponentRegistry::Register<Car>("Car")
 		.Field("Speed", &Car::Speed, { -10.0f, 10.0f })
 		.Field("Range", &Car::Range, { 1.0f, 50.0f });
+	ComponentRegistry::Register<Lane>("Lane")
+		.Field("Cars", &Lane::Cars)
+		.Field("Speed", &Lane::Speed, { -10.0f, 10.0f })
+		.Field("MinGap", &Lane::MinGap, { 2.0f, 20.0f })
+		.Field("MaxGap", &Lane::MaxGap, { 2.0f, 20.0f });
 	ComponentRegistry::Register<Duckling>("Duckling");
 	ComponentRegistry::Register<Sway>("Sway")
 		.Field("Move", &Sway::Move)

@@ -1,6 +1,6 @@
 # DuckDuckRun
 
-A tiny 3D game: a rubber duck crosses the floor of a living room between toy cars. It has two levels.
+A tiny 3D game: a rubber duck crosses the floor of a living room between toy cars. It has three levels. In the last one, the cars come at random.
 
 It is built on the [VizPsyche engine](https://github.com/altpsyche/vis-psyche). Chapters 66f and 66g of [the book](https://github.com/altpsyche/vis-psyche-docs) show how to make it, step by step. Since Chapter 68, it uses an installed engine.
 
