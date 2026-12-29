@@ -161,6 +161,13 @@ struct Car : public Behaviour
 				Messages::Send(GetScene(), entity, Hit{ Speed }, GetEntity());
 		}
 	}
+
+	// For the editor: what hits the duck
+	void DrawShape(const ShapeInput& input) const
+	{
+		const glm::mat4 place = glm::translate(glm::mat4(1.0f), glm::vec3(input.Matrix[3]));
+		input.Lines.Box(glm::scale(place, 2.0f * HalfSize), glm::vec4(1.0f, 0.3f, 0.2f, 1.0f));
+	}
 };
 
 // Creates the cars of one row when the level starts. They come at random, from a list of prefabs
@@ -191,6 +198,23 @@ struct Lane : public Behaviour
 			transform.Position = Get<Transform>().Position + glm::vec3(x, 0.0f, 0.0f);
 			transform.Rotation.y = Speed < 0.0f ? glm::radians(180.0f) : 0.0f;
 			GetScene().GetRegistry().emplace<Transient>(entity);  // Not in a file, or the lane would create them twice
+		}
+	}
+
+	// For the editor, where the lane has no cars: the way of the cars, and the smallest and the largest gap
+	void DrawShape(const ShapeInput& input) const
+	{
+		const glm::vec3 center(input.Matrix[3]);
+		const float range = Car().Range;
+		const float direction = Speed < 0.0f ? -1.0f : 1.0f;
+		const glm::vec3 start = center - glm::vec3(direction * range, 0.0f, 0.0f);
+		const glm::vec4 yellow(1.0f, 0.8f, 0.2f, 1.0f);
+		input.Lines.Line(start, start + glm::vec3(direction * 2.0f * range, 0.0f, 0.0f), yellow);
+		input.Lines.Arrow(center, center + glm::vec3(0.5f * Speed, 0.0f, 0.0f), yellow);  // So far in half a second
+		for (float gap : { MinGap, MaxGap })
+		{
+			const glm::vec3 place = start + glm::vec3(direction * gap, 0.0f, 0.0f);
+			input.Lines.Line(place - glm::vec3(0.0f, 0.0f, 0.4f), place + glm::vec3(0.0f, 0.0f, 0.4f), yellow);
 		}
 	}
 };
@@ -375,12 +399,16 @@ VP_GAME(SceneRuntime&)
 		.Receives<&Duck::OnHit>();
 	ComponentRegistry::Register<Car>("Car")
 		.Field("Speed", &Car::Speed, { -10.0f, 10.0f })
-		.Field("Range", &Car::Range, { 1.0f, 50.0f });
+		.Field("Range", &Car::Range, { 1.0f, 50.0f })
+		.Shape<&Car::DrawShape>()
+		.Icon("\xEF\x86\xB9");  // f1b9 car
 	ComponentRegistry::Register<Lane>("Lane")
 		.Field("Cars", &Lane::Cars)
 		.Field("Speed", &Lane::Speed, { -10.0f, 10.0f })
 		.Field("MinGap", &Lane::MinGap, { 2.0f, 20.0f })
-		.Field("MaxGap", &Lane::MaxGap, { 2.0f, 20.0f });
+		.Field("MaxGap", &Lane::MaxGap, { 2.0f, 20.0f })
+		.Shape<&Lane::DrawShape>()
+		.Icon("\xEF\x80\x98");  // f018 road
 	ComponentRegistry::Register<Duckling>("Duckling");
 	ComponentRegistry::Register<Sway>("Sway")
 		.Field("Move", &Sway::Move)
